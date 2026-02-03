@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { KEYBOARD_LAYOUT, NUMPAD_LAYOUT, KeyInfo } from "@/config/keyboard";
+import { KEYBOARD_LAYOUT, NUMPAD_LAYOUT, SEPARATOR_COLUMN, KeyInfo } from "@/config/keyboard";
 import { cn } from "@/lib/utils";
 
 interface KeyboardViewProps {
@@ -11,74 +11,67 @@ interface KeyboardViewProps {
 export function KeyboardView({ activeKey }: KeyboardViewProps) {
     return (
         <div className="bg-[#1a1d23] p-10 rounded-[3rem] shadow-[0_50px_120px_rgba(0,0,0,0.9)] border-[16px] border-[#13151a] scale-90 lg:scale-100 origin-bottom select-none relative">
-            {/* Knob - Top Right */}
-            <div className="absolute top-8 right-10 w-16 h-16 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 border-[8px] border-[#13151a] shadow-2xl flex items-center justify-center group cursor-pointer">
-                <div className="w-10 h-10 rounded-full bg-slate-800 shadow-inner border border-slate-700/50 relative overflow-hidden group-hover:rotate-90 transition-transform duration-700">
-                    <div className="absolute top-1/2 left-0 w-full h-[1px] bg-slate-500/20 rotate-45" />
-                    <div className="absolute top-1/2 left-0 w-full h-[1px] bg-slate-500/20 -rotate-45" />
-                    <div className="absolute top-0 left-1/2 w-[3px] h-full bg-slate-900/40" />
-                    <div className="absolute top-0 right-0 p-1 bg-white/5 rounded-full" />
-                </div>
-            </div>
-
-            <div className="flex gap-4 p-1">
-                {/* Main Keyboard Section (Including Arrows and PgUp/PgDn) */}
+            <div className="flex gap-2 p-1">
+                {/* 1. Main Keyboard Section */}
                 <div className="flex flex-col gap-2">
                     {KEYBOARD_LAYOUT.map((row, i) => (
                         <div key={i} className="flex gap-1.5 items-center">
                             {row.map((key) => (
                                 <div key={key.code} className="flex items-center">
                                     <KeyComponent info={key} isActive={activeKey === key.code} />
-                                    {key.gap && <div className="w-4" />}
+                                    {key.gap && (
+                                        <div className={cn(
+                                            i === 0 ? (key.code === "Escape" ? "w-[3.3rem]" : "w-6") :
+                                                (key.code === "ControlRight" || key.code === "ShiftRight") ? "w-[0.3rem]" : "w-4"
+                                        )} />
+                                    )}
                                 </div>
                             ))}
                         </div>
                     ))}
                 </div>
 
-                {/* Numpad Section */}
-                <div className="flex flex-col gap-2 pt-[1px]">
-                    {/* Row 0: Num, /, *, - */}
-                    <div className="flex gap-1.5">
+                {/* 2. Separation Column (Delete, PgUp, PgDn, ArrowRight) */}
+                <div className="flex flex-col gap-2">
+                    {SEPARATOR_COLUMN.map((key) => (
+                        <div key={key.code} className="flex items-center">
+                            {key.label ? (
+                                <KeyComponent info={key} isActive={activeKey === key.code} />
+                            ) : (
+                                <div className="w-12 h-12" /> // Empty space
+                            )}
+                        </div>
+                    ))}
+                </div>
+
+                {/* 3. Numpad Section (Column based) */}
+                <div className="flex gap-1.5">
+                    {/* Col 1 */}
+                    <div className="flex flex-col gap-2">
                         {NUMPAD_LAYOUT[0].map(key => (
+                            <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} customWidth={key.code === "Numpad0" ? "w-[102px]" : undefined} />
+                        ))}
+                    </div>
+                    {/* Col 2 */}
+                    <div className="flex flex-col gap-2">
+                        {NUMPAD_LAYOUT[1].map(key => (
+                            <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
+                        ))}
+                        <div className="h-12" /> {/* alignment spacer for 0 wide key */}
+                    </div>
+                    {/* Col 3 */}
+                    <div className="flex flex-col gap-2">
+                        <div className="h-12" /> {/* row 0 spacer if no key */}
+                        {NUMPAD_LAYOUT[2].map(key => (
                             <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
                         ))}
                     </div>
-
-                    <div className="flex gap-1.5">
-                        <div className="flex flex-col gap-2">
-                            {/* Rows 1-2 for Numpad 789, 456 */}
-                            <div className="flex gap-1.5">
-                                {NUMPAD_LAYOUT[1].slice(0, 3).map(key => (
-                                    <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                                ))}
-                            </div>
-                            <div className="flex gap-1.5">
-                                {NUMPAD_LAYOUT[2].map(key => (
-                                    <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                                ))}
-                            </div>
-                        </div>
-                        {/* Tall + Key */}
-                        <KeyComponent info={NUMPAD_LAYOUT[1][3]} isActive={activeKey === NUMPAD_LAYOUT[1][3].code} height="h-[102px]" />
-                    </div>
-
-                    <div className="flex gap-1.5">
-                        <div className="flex flex-col gap-2">
-                            {/* Rows 3-4 for Numpad 123, 0. */}
-                            <div className="flex gap-1.5">
-                                {NUMPAD_LAYOUT[3].slice(0, 3).map(key => (
-                                    <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                                ))}
-                            </div>
-                            <div className="flex gap-1.5">
-                                {NUMPAD_LAYOUT[4].map(key => (
-                                    <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                                ))}
-                            </div>
-                        </div>
-                        {/* Tall Numpad Enter Key */}
-                        <KeyComponent info={NUMPAD_LAYOUT[3][3]} isActive={activeKey === NUMPAD_LAYOUT[3][3].code} height="h-[102px]" />
+                    {/* Col 4 (Tall Keys) */}
+                    <div className="flex flex-col gap-2">
+                        <div className="h-12" /> {/* row 0 spacer */}
+                        <KeyComponent info={NUMPAD_LAYOUT[3][0]} isActive={activeKey === NUMPAD_LAYOUT[3][0].code} />
+                        <KeyComponent info={NUMPAD_LAYOUT[3][1]} isActive={activeKey === NUMPAD_LAYOUT[3][1].code} height="h-[102px]" />
+                        <KeyComponent info={NUMPAD_LAYOUT[3][2]} isActive={activeKey === NUMPAD_LAYOUT[3][2].code} height="h-[102px]" />
                     </div>
                 </div>
             </div>
@@ -86,15 +79,32 @@ export function KeyboardView({ activeKey }: KeyboardViewProps) {
     );
 }
 
-function KeyComponent({ info, isActive, height = "h-12" }: { info: KeyInfo; isActive: boolean; height?: string }) {
+function KeyComponent({
+    info,
+    isActive,
+    height = "h-12",
+    customWidth
+}: {
+    info: KeyInfo;
+    isActive: boolean;
+    height?: string;
+    customWidth?: string;
+}) {
     const getWidth = (w: number | undefined) => {
+        if (customWidth) return customWidth;
         if (!w) return "w-12";
         if (w === 1.25) return "w-14";
         if (w === 1.5) return "w-16";
+        if (w === 1.6) return "w-[4.8rem]";
         if (w === 1.75) return "w-20";
+        if (w === 1.8) return "w-[5.4rem]";
         if (w === 2) return "w-24";
         if (w === 2.25) return "w-28";
-        if (w === 6.25) return "w-[24.75rem]";
+        if (w === 5.25) return "w-[15.75rem]";
+        if (w === 6.25) return "w-[18.75rem]";
+        if (w === 6.75) return "w-[20.25rem]";
+        if (w === 7.5) return "w-[22.5rem]";
+        if (w === 7.75) return "w-[23.25rem]";
         return "w-12";
     };
 
@@ -131,7 +141,7 @@ function KeyComponent({ info, isActive, height = "h-12" }: { info: KeyInfo; isAc
             )}
         >
             {info.subLabel && <span className="text-[9px] opacity-70 absolute top-1 left-2 leading-none">{info.subLabel}</span>}
-            <span className={cn("tracking-tight block", info.label.length > 4 ? "text-[10px]" : "text-sm whitespace-nowrap")}>
+            <span className={cn("tracking-tight block text-center px-1", info.label.length > 4 ? "text-[10px]" : "text-sm whitespace-nowrap")}>
                 {info.label}
             </span>
         </motion.div>
