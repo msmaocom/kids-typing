@@ -11,7 +11,7 @@ export interface KeyInfo {
 export const KEYBOARD_LAYOUT: KeyInfo[][] = [
   // Row 0 (Function Row)
   [
-    { code: "Escape", label: "Esc", row: 0, color: "red", width: 1, gap: true }, // Gap will be 1u to align F1 with '2'
+    { code: "Escape", label: "Esc", row: 0, color: "red", width: 1, gap: true },
     { code: "F1", label: "F1", row: 0 },
     { code: "F2", label: "F2", row: 0 },
     { code: "F3", label: "F3", row: 0 },
@@ -93,10 +93,10 @@ export const KEYBOARD_LAYOUT: KeyInfo[][] = [
   ],
   // Row 5 (Bottom)
   [
-    { code: "ControlLeft", label: "Ctrl", row: 5, width: 1, color: "dark" },
-    { code: "MetaLeft", label: "Win", row: 5, width: 1, color: "dark" },
-    { code: "AltLeft", label: "Alt", row: 5, width: 1, color: "dark" },
-    { code: "Space", label: "Space", row: 5, width: 7.5, color: "red" }, // Adjusted to 7.5u
+    { code: "ControlLeft", label: "Ctrl", row: 5, width: 1.33, color: "dark" },
+    { code: "MetaLeft", label: "System", row: 5, width: 1.33, color: "dark" },
+    { code: "AltLeft", label: "Alt", row: 5, width: 1.33, color: "dark" },
+    { code: "Space", label: "Space", row: 5, width: 6.5, color: "red" },
     { code: "AltRight", label: "Alt", row: 5, width: 1, color: "dark" },
     { code: "Fn", label: "Fn", row: 5, width: 1, color: "dark" },
     { code: "ControlRight", label: "Ctrl", row: 5, width: 1, color: "dark", gap: true },
@@ -105,46 +105,49 @@ export const KEYBOARD_LAYOUT: KeyInfo[][] = [
   ],
 ];
 
-// This is the "Separation Column" requested by the user
 export const SEPARATOR_COLUMN: KeyInfo[] = [
   { code: "Delete", label: "Delete", row: 0, color: "dark" },
   { code: "PageUp", label: "PgUp", row: 1, color: "dark" },
   { code: "PageDown", label: "PgDn", row: 2, color: "dark" },
-  { code: "Placeholder1", label: "", row: 3, color: "dark" }, // Blank space
-  { code: "Placeholder2", label: "", row: 4, color: "dark" }, // Blank space
   { code: "ArrowRight", label: "→", row: 5, color: "dark" },
 ];
 
-export const NUMPAD_LAYOUT: KeyInfo[][] = [
-  // Column 1: Scroll, Num, 7, 4, 1, 0(left)
+export const NUMPAD_ROWS: KeyInfo[][] = [
+  // Row 0
   [
     { code: "ScrollLock", label: "Scroll", row: 0, color: "dark" },
-    { code: "NumLock", label: "Num", row: 1, color: "dark" },
-    { code: "Numpad7", label: "7", row: 2 },
-    { code: "Numpad4", label: "4", row: 3 },
-    { code: "Numpad1", label: "1", row: 4 },
-    { code: "Numpad0", label: "0", row: 5, width: 2 },
-  ],
-  // Column 2: Lock, /, 8, 5, 2
-  [
     { code: "Insert", label: "Lock", row: 0, color: "dark" },
+  ],
+  // Row 1
+  [
+    { code: "NumLock", label: "Num", row: 1, color: "dark" },
     { code: "NumpadDivide", label: "/", row: 1, color: "dark" },
-    { code: "Numpad8", label: "8", row: 2 },
-    { code: "Numpad5", label: "5", row: 3 },
-    { code: "Numpad2", label: "2", row: 4 },
-  ],
-  // Column 3: *, 9, 6, 3, .
-  [
     { code: "NumpadMultiply", label: "*", row: 1, color: "dark" },
-    { code: "Numpad9", label: "9", row: 2 },
-    { code: "Numpad6", label: "6", row: 3 },
-    { code: "Numpad3", label: "3", row: 4 },
-    { code: "NumpadDecimal", label: ".", row: 5 },
-  ],
-  // Column 4: -, +, Enter
-  [
     { code: "NumpadSubtract", label: "-", row: 1, color: "dark" },
-    { code: "NumpadAdd", label: "+", row: 2, color: "dark" }, // Tall
-    { code: "NumpadEnter", label: "Enter", row: 4, color: "red" }, // Tall
+  ],
+  // Row 2
+  [
+    { code: "Numpad7", label: "7", row: 2 },
+    { code: "Numpad8", label: "8", row: 2 },
+    { code: "Numpad9", label: "9", row: 2 },
+    { code: "NumpadAdd", label: "+", row: 2, color: "dark" },
+  ],
+  // Row 3
+  [
+    { code: "Numpad4", label: "4", row: 3 },
+    { code: "Numpad5", label: "5", row: 3 },
+    { code: "Numpad6", label: "6", row: 3 },
+  ],
+  // Row 4
+  [
+    { code: "Numpad1", label: "1", row: 4 },
+    { code: "Numpad2", label: "2", row: 4 },
+    { code: "Numpad3", label: "3", row: 4 },
+    { code: "NumpadEnter", label: "Enter", row: 4, color: "red" },
+  ],
+  // Row 5
+  [
+    { code: "Numpad0", label: "0", row: 5, width: 2 },
+    { code: "NumpadDecimal", label: ".", row: 5 },
   ],
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { KEYBOARD_LAYOUT, NUMPAD_LAYOUT, SEPARATOR_COLUMN, KeyInfo } from "@/config/keyboard";
+import { KEYBOARD_LAYOUT, NUMPAD_ROWS, SEPARATOR_COLUMN, KeyInfo } from "@/config/keyboard";
 import { cn } from "@/lib/utils";
 
 interface KeyboardViewProps {
@@ -31,48 +31,58 @@ export function KeyboardView({ activeKey }: KeyboardViewProps) {
                     ))}
                 </div>
 
-                {/* 2. Separation Column (Delete, PgUp, PgDn, ArrowRight) */}
+                {/* 2. Separation Column */}
                 <div className="flex flex-col gap-2">
-                    {SEPARATOR_COLUMN.map((key) => (
-                        <div key={key.code} className="flex items-center">
-                            {key.label ? (
-                                <KeyComponent info={key} isActive={activeKey === key.code} />
-                            ) : (
-                                <div className="w-12 h-12" /> // Empty space
-                            )}
-                        </div>
-                    ))}
+                    <KeyComponent info={SEPARATOR_COLUMN[0]} isActive={activeKey === SEPARATOR_COLUMN[0].code} />
+                    <KeyComponent info={SEPARATOR_COLUMN[1]} isActive={activeKey === SEPARATOR_COLUMN[1].code} />
+                    <KeyComponent info={SEPARATOR_COLUMN[2]} isActive={activeKey === SEPARATOR_COLUMN[2].code} />
+                    <div className="h-12" /> {/* Spacer */}
+                    <div className="h-12" /> {/* Spacer */}
+                    <KeyComponent info={SEPARATOR_COLUMN[3]} isActive={activeKey === SEPARATOR_COLUMN[3].code} />
                 </div>
 
-                {/* 3. Numpad Section (Column based) */}
-                <div className="flex gap-1.5">
-                    {/* Col 1 */}
-                    <div className="flex flex-col gap-2">
-                        {NUMPAD_LAYOUT[0].map(key => (
-                            <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} customWidth={key.code === "Numpad0" ? "w-[102px]" : undefined} />
-                        ))}
+                {/* 3. Numpad Section (Grid Layout) */}
+                <div className="grid grid-cols-4 grid-rows-6 gap-x-1.5 gap-y-1.5 pt-[1px] relative">
+                    {/* Row 0 */}
+                    <KeyComponent info={NUMPAD_ROWS[0][0]} isActive={activeKey === NUMPAD_ROWS[0][0].code} />
+                    <KeyComponent info={NUMPAD_ROWS[0][1]} isActive={activeKey === NUMPAD_ROWS[0][1].code} />
+                    <div /> {/* Empty */}
+                    <div /> {/* Empty */}
+
+                    {/* Row 1 */}
+                    <KeyComponent info={NUMPAD_ROWS[1][0]} isActive={activeKey === NUMPAD_ROWS[1][0].code} />
+                    <KeyComponent info={NUMPAD_ROWS[1][1]} isActive={activeKey === NUMPAD_ROWS[1][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[1][2]} isActive={activeKey === NUMPAD_ROWS[1][2].code} />
+                    <KeyComponent info={NUMPAD_ROWS[1][3]} isActive={activeKey === NUMPAD_ROWS[1][3].code} />
+
+                    {/* Row 2 */}
+                    <KeyComponent info={NUMPAD_ROWS[2][0]} isActive={activeKey === NUMPAD_ROWS[2][0].code} />
+                    <KeyComponent info={NUMPAD_ROWS[2][1]} isActive={activeKey === NUMPAD_ROWS[2][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[2][2]} isActive={activeKey === NUMPAD_ROWS[2][2].code} />
+                    <div className="row-span-2">
+                        <KeyComponent info={NUMPAD_ROWS[2][3]} isActive={activeKey === NUMPAD_ROWS[2][3].code} height="h-[102.96px]" />
                     </div>
-                    {/* Col 2 */}
-                    <div className="flex flex-col gap-2">
-                        {NUMPAD_LAYOUT[1].map(key => (
-                            <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                        ))}
-                        <div className="h-12" /> {/* alignment spacer for 0 wide key */}
+
+                    {/* Row 3 */}
+                    <KeyComponent info={NUMPAD_ROWS[3][0]} isActive={activeKey === NUMPAD_ROWS[3][0].code} />
+                    <KeyComponent info={NUMPAD_ROWS[3][1]} isActive={activeKey === NUMPAD_ROWS[3][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[3][2]} isActive={activeKey === NUMPAD_ROWS[3][2].code} />
+
+                    {/* Row 4 */}
+                    <KeyComponent info={NUMPAD_ROWS[4][0]} isActive={activeKey === NUMPAD_ROWS[4][0].code} />
+                    <KeyComponent info={NUMPAD_ROWS[4][1]} isActive={activeKey === NUMPAD_ROWS[4][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[4][2]} isActive={activeKey === NUMPAD_ROWS[4][2].code} />
+                    <div className="row-span-2">
+                        <KeyComponent info={NUMPAD_ROWS[4][3]} isActive={activeKey === NUMPAD_ROWS[4][3].code} height="h-[103.92px]" />
                     </div>
-                    {/* Col 3 */}
-                    <div className="flex flex-col gap-2">
-                        <div className="h-12" /> {/* row 0 spacer if no key */}
-                        {NUMPAD_LAYOUT[2].map(key => (
-                            <KeyComponent key={key.code} info={key} isActive={activeKey === key.code} />
-                        ))}
+
+                    {/* Row 5 */}
+                    <div className="col-span-2 relative">
+                        {/* Floating 0 Key would normally take 2 cols, but user said "悬浮" */}
+                        {/* If we use absolute, it floats. But "让 741 列和 852 列 紧挨着" is already solved by grid columns being uniform width */}
+                        <KeyComponent info={NUMPAD_ROWS[5][0]} isActive={activeKey === NUMPAD_ROWS[5][0].code} customWidth="w-[102px]" />
                     </div>
-                    {/* Col 4 (Tall Keys) */}
-                    <div className="flex flex-col gap-2">
-                        <div className="h-12" /> {/* row 0 spacer */}
-                        <KeyComponent info={NUMPAD_LAYOUT[3][0]} isActive={activeKey === NUMPAD_LAYOUT[3][0].code} />
-                        <KeyComponent info={NUMPAD_LAYOUT[3][1]} isActive={activeKey === NUMPAD_LAYOUT[3][1].code} height="h-[102px]" />
-                        <KeyComponent info={NUMPAD_LAYOUT[3][2]} isActive={activeKey === NUMPAD_LAYOUT[3][2].code} height="h-[102px]" />
-                    </div>
+                    <KeyComponent info={NUMPAD_ROWS[5][1]} isActive={activeKey === NUMPAD_ROWS[5][1].code} />
                 </div>
             </div>
         </div>
@@ -94,6 +104,7 @@ function KeyComponent({
         if (customWidth) return customWidth;
         if (!w) return "w-12";
         if (w === 1.25) return "w-14";
+        if (w === 1.33) return "w-[3.99rem]";
         if (w === 1.5) return "w-16";
         if (w === 1.6) return "w-[4.8rem]";
         if (w === 1.75) return "w-20";
@@ -102,6 +113,7 @@ function KeyComponent({
         if (w === 2.25) return "w-28";
         if (w === 5.25) return "w-[15.75rem]";
         if (w === 6.25) return "w-[18.75rem]";
+        if (w === 6.5) return "w-[19.5rem]";
         if (w === 6.75) return "w-[20.25rem]";
         if (w === 7.5) return "w-[22.5rem]";
         if (w === 7.75) return "w-[23.25rem]";
