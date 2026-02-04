@@ -219,6 +219,8 @@ export default function TypingTools() {
           if (practiceMode === "B") {
             // Shrink on error, but keep a reasonable floor
             setCrocSize(prev => Math.max(prev - 0.15, 0.8));
+            // Penalty: reduce progress
+            setCrocCorrectCount(prev => Math.max(0, prev - 1));
           }
           playErrorSound();
           // Reset error after a brief shake to allow repeat triggers for consecutive errors
@@ -463,7 +465,7 @@ export default function TypingTools() {
           </motion.div>
         </AnimatePresence>
 
-        {isError && (
+        {isError && practiceMode !== "B" && (
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -476,29 +478,43 @@ export default function TypingTools() {
 
       <div className="w-full flex flex-col items-center gap-2 pb-8">
         {practiceMode === "B" && (
-          <div className="w-full max-w-4xl px-8 mb-2">
-            <div className="flex justify-between items-end px-1 mb-1">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
-                鳄鱼进化进度
-              </span>
-              <span className="text-lg font-bold font-mono text-white/90">
-                {crocCorrectCount} <span className="text-white/20 text-xs mx-0.5">/</span> {crocThreshold}
-              </span>
-            </div>
-            <div className="h-3 w-full bg-slate-900/80 rounded-full border border-slate-800 p-0.5 shadow-inner overflow-hidden">
-              <motion.div
-                initial={false}
-                animate={{
-                  width: `${(crocCorrectCount / crocThreshold) * 100}%`,
-                  backgroundColor:
-                    crocColor === "emerald" ? "#10b981" :
-                      crocColor === "amber" ? "#f59e0b" :
-                        crocColor === "rose" ? "#f43f5e" :
-                          crocColor === "indigo" ? "#6366f1" :
-                            "#8b5cf6"
-                }}
-                className="h-full rounded-full shadow-[0_0_10px_rgba(255,255,255,0.1)]"
-              />
+          <div className="w-full max-w-4xl px-8 mb-2 flex flex-col items-center">
+            <AnimatePresence>
+              {isError && (
+                <motion.div
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="bg-rose-500/90 text-white text-xs font-black px-3 py-1 rounded-full mb-2 shadow-lg"
+                >
+                  ⚠ 没按对，进度回退了！
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <div className="w-full">
+              <div className="flex justify-between items-end px-1 mb-1">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
+                  鳄鱼进化进度
+                </span>
+                <span className="text-lg font-bold font-mono text-white/90">
+                  {crocCorrectCount} <span className="text-white/20 text-xs mx-0.5">/</span> {crocThreshold}
+                </span>
+              </div>
+              <div className="h-3 w-full bg-slate-900/80 rounded-full border border-slate-800 p-0.5 shadow-inner overflow-hidden">
+                <motion.div
+                  initial={false}
+                  animate={{
+                    width: `${(crocCorrectCount / crocThreshold) * 100}%`,
+                    backgroundColor:
+                      crocColor === "emerald" ? "#10b981" :
+                        crocColor === "amber" ? "#f59e0b" :
+                          crocColor === "rose" ? "#f43f5e" :
+                            crocColor === "indigo" ? "#6366f1" :
+                              "#8b5cf6"
+                  }}
+                  className="h-full rounded-full shadow-[0_0_10px_rgba(255,255,255,0.1)]"
+                />
+              </div>
             </div>
           </div>
         )}
