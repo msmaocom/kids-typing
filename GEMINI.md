@@ -77,11 +77,12 @@ src/
 - 示例: `feat: 实现随机练习模式的音效反馈`
 
 ### 6.2 版本管理 (Versioning)
-- **语义化版本 (SemVer)**: 采用 `MAJOR.MINOR.PATCH` 格式。
+- **提交频率**: 每次功能变动或 Bug 修复完成后，必须立即提交一个版本并打上对应的 Git Tag。
+- **语义化版本 (SemVer)**: 采用 `MAJOR.MINOR.PATCH` 格式，每次发布版本号需依照规则递增（通常为 PATCH +1）。
   - `MAJOR`: 不兼容的重大变动。
   - `MINOR`: 向后兼容的功能性新增。
   - `PATCH`: 向后兼容的修补和微调。
-- **Git Tag**: 在里程碑版本发布后，必须使用 `git tag` 进行版本标记，例如: `git tag -a v0.1.1 -m "release description"`。
+- **Git Tag**: 每次版本发布必须使用 `git tag` 进行版本标记，例如: `git tag -a v0.1.2 -m "release description"`。
 
 ### 6.3 分支策略 (Branch Strategy)
 - `main`: 主分支，保持随时可发布状态。
