@@ -19,9 +19,10 @@ export default function TypingTools() {
   const [hasMounted, setHasMounted] = useState(false);
 
   // Practice Modes
-  const [practiceMode, setPracticeMode] = useState<"free" | "A" | "B" | "C">("B");
+  const [practiceMode, setPracticeMode] = useState<"free" | "A" | "B">("B");
   const [targetKey, setTargetKey] = useState<{ code: string; label: string } | null>(null);
   const [isError, setIsError] = useState(false);
+  const [consecutiveErrors, setConsecutiveErrors] = useState(0);
   const [crocSize, setCrocSize] = useState(1);
   const [isChumping, setIsChumping] = useState(false);
   const [crocCorrectCount, setCrocCorrectCount] = useState(0);
@@ -193,6 +194,7 @@ export default function TypingTools() {
       if ((practiceMode === "A" || practiceMode === "B") && targetKey) {
         if (code === targetKey.code) {
           setIsError(false);
+          setConsecutiveErrors(0);
           setLastChar(targetKey.label);
           recordKey(targetKey.label);
           playSuccessSound();
@@ -236,6 +238,18 @@ export default function TypingTools() {
           }, 600);
         } else {
           setIsError(true);
+          const newErrorCount = consecutiveErrors + 1;
+
+          if (newErrorCount >= 3) {
+            // Skip after 3 errors
+            setConsecutiveErrors(0);
+            setTimeout(() => {
+              pickRandomTarget();
+            }, 500);
+          } else {
+            setConsecutiveErrors(newErrorCount);
+          }
+
           if (practiceMode === "B") {
             // Shrink on error, but keep a reasonable floor
             setCrocSize(prev => Math.max(prev - 0.15, 0.8));
@@ -273,7 +287,7 @@ export default function TypingTools() {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("keyup", handleKeyUp);
     };
-  }, [recordKey, speak, totalCharsToday, playClickSound, practiceMode, targetKey, pickRandomTarget]);
+  }, [recordKey, speak, totalCharsToday, playClickSound, practiceMode, targetKey, pickRandomTarget, consecutiveErrors]);
 
   if (!hasMounted) return null;
 
@@ -496,7 +510,7 @@ export default function TypingTools() {
             animate={{ opacity: 1, y: 0 }}
             className="text-white font-black text-2xl mt-4 z-20"
           >
-            没按对哦，再试一次吧！
+            {consecutiveErrors >= 2 ? "这个太难了，换下一个吧！" : "没按对哦，再试一次吧！"}
           </motion.p>
         )}
       </div>
@@ -512,7 +526,7 @@ export default function TypingTools() {
                   exit={{ opacity: 0 }}
                   className="text-white font-black text-2xl mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
                 >
-                  ⚠ 没按对，进度回退了！
+                  {consecutiveErrors >= 2 ? "⚠ 这个太难了，跳过换下一个！" : "⚠ 没按对，进度回退了！"}
                 </motion.div>
               )}
             </AnimatePresence>
