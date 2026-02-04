@@ -513,11 +513,11 @@ export default function TypingTools() {
             </AnimatePresence>
             <div className="w-full">
               <div className="flex justify-between items-end px-1 mb-1">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
+                <span className="text-lg font-black uppercase tracking-[0.1em] text-white">
                   鳄鱼进化进度
                 </span>
-                <span className="text-lg font-bold font-mono text-white/90">
-                  {crocCorrectCount} <span className="text-white/20 text-xs mx-0.5">/</span> {crocThreshold}
+                <span className="text-lg font-bold font-mono text-white">
+                  {crocCorrectCount} <span className="mx-1">/</span> {crocThreshold}
                 </span>
               </div>
               <div className="h-3 w-full bg-slate-900/80 rounded-full border border-slate-800 p-0.5 shadow-inner overflow-hidden">
