@@ -485,7 +485,7 @@ export default function TypingTools() {
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="bg-rose-500/90 text-white text-xs font-black px-3 py-1 rounded-full mb-2 shadow-lg"
+                  className="text-white font-black text-2xl mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
                 >
                   ⚠ 没按对，进度回退了！
                 </motion.div>
