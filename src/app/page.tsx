@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { KeyboardView } from "@/components/keyboard/keyboard-view";
 import { useTypingStats } from "@/hooks/use-typing-stats";
-import { KEYBOARD_LAYOUT, NUMPAD_ROWS } from "@/config/keyboard";
+import { KEYBOARD_LAYOUT, NUMPAD_ROWS, SEPARATOR_COLUMN } from "@/config/keyboard";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Card } from "@/components/ui/card";
@@ -132,19 +132,35 @@ export default function TypingTools() {
   }, []);
 
   const pickRandomTarget = useCallback(() => {
-    const allKeys = [...KEYBOARD_LAYOUT.flat(), ...NUMPAD_ROWS.flat()];
+    const allKeys = [...KEYBOARD_LAYOUT.flat(), ...NUMPAD_ROWS.flat(), ...SEPARATOR_COLUMN];
     const validKeys = allKeys.filter(k => k.label && k.label.length === 1);
 
-    // Separate keys into letters and others (numbers/symbols)
-    const letters = validKeys.filter(k => /^[a-zA-Z]$/.test(k.label));
-    const others = validKeys.filter(k => !/^[a-zA-Z]$/.test(k.label));
+    // Group 1: Letters (A-Z) and top-row number keys (Digit0-9) - 70%
+    const mainKeys = validKeys.filter(k =>
+      /^[a-zA-Z]$/.test(k.label) || /^Digit[0-9]$/.test(k.code)
+    );
 
-    // 80% chance for a letter, 20% for numbers/symbols
+    // Group 2: Numpad digit keys (Numpad0-9) - 20%
+    const numpadKeys = validKeys.filter(k =>
+      /^Numpad[0-9]$/.test(k.code)
+    );
+
+    // Group 3: All other single-character symbols - 10%
+    const symbolKeys = validKeys.filter(k =>
+      !mainKeys.includes(k) && !numpadKeys.includes(k)
+    );
+
     let random;
-    if (Math.random() < 0.8 && letters.length > 0) {
-      random = letters[Math.floor(Math.random() * letters.length)];
+    const rng = Math.random();
+
+    if (rng < 0.7 && mainKeys.length > 0) {
+      random = mainKeys[Math.floor(Math.random() * mainKeys.length)];
+    } else if (rng < 0.9 && numpadKeys.length > 0) {
+      random = numpadKeys[Math.floor(Math.random() * numpadKeys.length)];
+    } else if (symbolKeys.length > 0) {
+      random = symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
     } else {
-      random = others[Math.floor(Math.random() * others.length)];
+      random = validKeys[Math.floor(Math.random() * validKeys.length)];
     }
 
     setTargetKey({ code: random.code, label: random.label });
