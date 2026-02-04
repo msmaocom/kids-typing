@@ -289,7 +289,7 @@ export default function TypingTools() {
           </div>
 
           <div className="flex gap-2">
-            {(["free", "A", "B", "C"] as const).map((mode) => (
+            {(["free", "A", "B"] as const).map((mode) => (
               <Button
                 key={mode}
                 variant={practiceMode === mode ? "default" : "outline"}
@@ -306,7 +306,7 @@ export default function TypingTools() {
                   setIsError(false);
                 }}
               >
-                {mode === "free" ? "自由练习" : (mode === "A" ? "随机练习" : (mode === "B" ? "鳄鱼挑战" : `模式 ${mode}`))}
+                {mode === "free" ? "自由练习" : (mode === "A" ? "随机练习" : "鳄鱼挑战")}
               </Button>
             ))}
           </div>
@@ -462,7 +462,12 @@ export default function TypingTools() {
                           default: { type: "spring", stiffness: 200, damping: 20 }
                         }}
                         className={cn(
-                          "text-8xl font-black bg-white text-emerald-950 w-32 h-32 flex items-center justify-center rounded-[2rem] shadow-2xl border-4 border-emerald-100",
+                          "text-8xl font-black bg-white w-32 h-32 flex items-center justify-center rounded-[2rem] shadow-2xl border-4",
+                          crocColor === "emerald" ? "text-emerald-500 border-emerald-500" :
+                            crocColor === "amber" ? "text-amber-500 border-amber-500" :
+                              crocColor === "rose" ? "text-rose-500 border-rose-500" :
+                                crocColor === "indigo" ? "text-indigo-500 border-indigo-500" :
+                                  "text-violet-500 border-violet-500",
                           isError && "border-rose-500 bg-rose-50 text-rose-900"
                         )}
                       >
@@ -541,6 +546,7 @@ export default function TypingTools() {
         <KeyboardView
           activeKey={activeKey}
           targetKey={(practiceMode === "A" || practiceMode === "B") ? targetKey?.code || null : null}
+          targetColor={practiceMode === "B" ? crocColor : "rose"}
         />
       </div>
     </main>

@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 interface KeyboardViewProps {
     activeKey: string | null;
     targetKey?: string | null;
+    targetColor?: "emerald" | "amber" | "rose" | "indigo" | "violet" | string;
 }
 
-export function KeyboardView({ activeKey, targetKey }: KeyboardViewProps) {
+export function KeyboardView({ activeKey, targetKey, targetColor = "rose" }: KeyboardViewProps) {
     return (
         <div className="bg-[#1a1d23] p-10 rounded-[3rem] shadow-[0_50px_120px_rgba(0,0,0,0.9)] border-[16px] border-[#13151a] scale-90 lg:scale-100 origin-bottom select-none relative">
             <div className="flex gap-2 p-1">
@@ -23,6 +24,7 @@ export function KeyboardView({ activeKey, targetKey }: KeyboardViewProps) {
                                         info={key}
                                         isActive={activeKey === key.code}
                                         isTarget={targetKey === key.code}
+                                        targetColor={targetColor}
                                     />
                                     {key.gap && (
                                         <div className={cn(
@@ -38,54 +40,54 @@ export function KeyboardView({ activeKey, targetKey }: KeyboardViewProps) {
 
                 {/* 2. Separation Column */}
                 <div className="flex flex-col gap-2">
-                    <KeyComponent info={SEPARATOR_COLUMN[0]} isActive={activeKey === SEPARATOR_COLUMN[0].code} isTarget={targetKey === SEPARATOR_COLUMN[0].code} />
-                    <KeyComponent info={SEPARATOR_COLUMN[1]} isActive={activeKey === SEPARATOR_COLUMN[1].code} isTarget={targetKey === SEPARATOR_COLUMN[1].code} />
-                    <KeyComponent info={SEPARATOR_COLUMN[2]} isActive={activeKey === SEPARATOR_COLUMN[2].code} isTarget={targetKey === SEPARATOR_COLUMN[2].code} />
+                    <KeyComponent info={SEPARATOR_COLUMN[0]} isActive={activeKey === SEPARATOR_COLUMN[0].code} isTarget={targetKey === SEPARATOR_COLUMN[0].code} targetColor={targetColor} />
+                    <KeyComponent info={SEPARATOR_COLUMN[1]} isActive={activeKey === SEPARATOR_COLUMN[1].code} isTarget={targetKey === SEPARATOR_COLUMN[1].code} targetColor={targetColor} />
+                    <KeyComponent info={SEPARATOR_COLUMN[2]} isActive={activeKey === SEPARATOR_COLUMN[2].code} isTarget={targetKey === SEPARATOR_COLUMN[2].code} targetColor={targetColor} />
                     <div className="h-12" /> {/* Spacer */}
                     <div className="h-12" /> {/* Spacer */}
-                    <KeyComponent info={SEPARATOR_COLUMN[3]} isActive={activeKey === SEPARATOR_COLUMN[3].code} isTarget={targetKey === SEPARATOR_COLUMN[3].code} />
+                    <KeyComponent info={SEPARATOR_COLUMN[3]} isActive={activeKey === SEPARATOR_COLUMN[3].code} isTarget={targetKey === SEPARATOR_COLUMN[3].code} targetColor={targetColor} />
                 </div>
 
                 {/* 3. Numpad Section (Grid Layout) */}
                 <div className="grid grid-cols-4 grid-rows-6 gap-x-1.5 gap-y-1.5 pt-[1px] relative">
                     {/* Row 0 */}
-                    <KeyComponent info={NUMPAD_ROWS[0][0]} isActive={activeKey === NUMPAD_ROWS[0][0].code} isTarget={targetKey === NUMPAD_ROWS[0][0].code} />
-                    <KeyComponent info={NUMPAD_ROWS[0][1]} isActive={activeKey === NUMPAD_ROWS[0][1].code} isTarget={targetKey === NUMPAD_ROWS[0][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[0][0]} isActive={activeKey === NUMPAD_ROWS[0][0].code} isTarget={targetKey === NUMPAD_ROWS[0][0].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[0][1]} isActive={activeKey === NUMPAD_ROWS[0][1].code} isTarget={targetKey === NUMPAD_ROWS[0][1].code} targetColor={targetColor} />
                     <div /> {/* Empty */}
                     <div /> {/* Empty */}
 
                     {/* Row 1 */}
-                    <KeyComponent info={NUMPAD_ROWS[1][0]} isActive={activeKey === NUMPAD_ROWS[1][0].code} isTarget={targetKey === NUMPAD_ROWS[1][0].code} />
-                    <KeyComponent info={NUMPAD_ROWS[1][1]} isActive={activeKey === NUMPAD_ROWS[1][1].code} isTarget={targetKey === NUMPAD_ROWS[1][1].code} />
-                    <KeyComponent info={NUMPAD_ROWS[1][2]} isActive={activeKey === NUMPAD_ROWS[1][2].code} isTarget={targetKey === NUMPAD_ROWS[1][2].code} />
-                    <KeyComponent info={NUMPAD_ROWS[1][3]} isActive={activeKey === NUMPAD_ROWS[1][3].code} isTarget={targetKey === NUMPAD_ROWS[1][3].code} />
+                    <KeyComponent info={NUMPAD_ROWS[1][0]} isActive={activeKey === NUMPAD_ROWS[1][0].code} isTarget={targetKey === NUMPAD_ROWS[1][0].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[1][1]} isActive={activeKey === NUMPAD_ROWS[1][1].code} isTarget={targetKey === NUMPAD_ROWS[1][1].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[1][2]} isActive={activeKey === NUMPAD_ROWS[1][2].code} isTarget={targetKey === NUMPAD_ROWS[1][2].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[1][3]} isActive={activeKey === NUMPAD_ROWS[1][3].code} isTarget={targetKey === NUMPAD_ROWS[1][3].code} targetColor={targetColor} />
 
                     {/* Row 2 */}
-                    <KeyComponent info={NUMPAD_ROWS[2][0]} isActive={activeKey === NUMPAD_ROWS[2][0].code} isTarget={targetKey === NUMPAD_ROWS[2][0].code} />
-                    <KeyComponent info={NUMPAD_ROWS[2][1]} isActive={activeKey === NUMPAD_ROWS[2][1].code} isTarget={targetKey === NUMPAD_ROWS[2][1].code} />
-                    <KeyComponent info={NUMPAD_ROWS[2][2]} isActive={activeKey === NUMPAD_ROWS[2][2].code} isTarget={targetKey === NUMPAD_ROWS[2][2].code} />
+                    <KeyComponent info={NUMPAD_ROWS[2][0]} isActive={activeKey === NUMPAD_ROWS[2][0].code} isTarget={targetKey === NUMPAD_ROWS[2][0].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[2][1]} isActive={activeKey === NUMPAD_ROWS[2][1].code} isTarget={targetKey === NUMPAD_ROWS[2][1].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[2][2]} isActive={activeKey === NUMPAD_ROWS[2][2].code} isTarget={targetKey === NUMPAD_ROWS[2][2].code} targetColor={targetColor} />
                     <div className="row-span-2">
-                        <KeyComponent info={NUMPAD_ROWS[2][3]} isActive={activeKey === NUMPAD_ROWS[2][3].code} isTarget={targetKey === NUMPAD_ROWS[2][3].code} height="h-[102.96px]" />
+                        <KeyComponent info={NUMPAD_ROWS[2][3]} isActive={activeKey === NUMPAD_ROWS[2][3].code} isTarget={targetKey === NUMPAD_ROWS[2][3].code} targetColor={targetColor} height="h-[102.96px]" />
                     </div>
 
                     {/* Row 3 */}
-                    <KeyComponent info={NUMPAD_ROWS[3][0]} isActive={activeKey === NUMPAD_ROWS[3][0].code} isTarget={targetKey === NUMPAD_ROWS[3][0].code} />
-                    <KeyComponent info={NUMPAD_ROWS[3][1]} isActive={activeKey === NUMPAD_ROWS[3][1].code} isTarget={targetKey === NUMPAD_ROWS[3][1].code} />
-                    <KeyComponent info={NUMPAD_ROWS[3][2]} isActive={activeKey === NUMPAD_ROWS[3][2].code} isTarget={targetKey === NUMPAD_ROWS[3][2].code} />
+                    <KeyComponent info={NUMPAD_ROWS[3][0]} isActive={activeKey === NUMPAD_ROWS[3][0].code} isTarget={targetKey === NUMPAD_ROWS[3][0].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[3][1]} isActive={activeKey === NUMPAD_ROWS[3][1].code} isTarget={targetKey === NUMPAD_ROWS[3][1].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[3][2]} isActive={activeKey === NUMPAD_ROWS[3][2].code} isTarget={targetKey === NUMPAD_ROWS[3][2].code} targetColor={targetColor} />
 
                     {/* Row 4 */}
-                    <KeyComponent info={NUMPAD_ROWS[4][0]} isActive={activeKey === NUMPAD_ROWS[4][0].code} isTarget={targetKey === NUMPAD_ROWS[4][0].code} />
-                    <KeyComponent info={NUMPAD_ROWS[4][1]} isActive={activeKey === NUMPAD_ROWS[4][1].code} isTarget={targetKey === NUMPAD_ROWS[4][1].code} />
-                    <KeyComponent info={NUMPAD_ROWS[4][2]} isActive={activeKey === NUMPAD_ROWS[4][2].code} isTarget={targetKey === NUMPAD_ROWS[4][2].code} />
+                    <KeyComponent info={NUMPAD_ROWS[4][0]} isActive={activeKey === NUMPAD_ROWS[4][0].code} isTarget={targetKey === NUMPAD_ROWS[4][0].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[4][1]} isActive={activeKey === NUMPAD_ROWS[4][1].code} isTarget={targetKey === NUMPAD_ROWS[4][1].code} targetColor={targetColor} />
+                    <KeyComponent info={NUMPAD_ROWS[4][2]} isActive={activeKey === NUMPAD_ROWS[4][2].code} isTarget={targetKey === NUMPAD_ROWS[4][2].code} targetColor={targetColor} />
                     <div className="row-span-2">
-                        <KeyComponent info={NUMPAD_ROWS[4][3]} isActive={activeKey === NUMPAD_ROWS[4][3].code} isTarget={targetKey === NUMPAD_ROWS[4][3].code} height="h-[103.92px]" />
+                        <KeyComponent info={NUMPAD_ROWS[4][3]} isActive={activeKey === NUMPAD_ROWS[4][3].code} isTarget={targetKey === NUMPAD_ROWS[4][3].code} targetColor={targetColor} height="h-[103.92px]" />
                     </div>
 
                     {/* Row 5 */}
                     <div className="col-span-2 relative">
-                        <KeyComponent info={NUMPAD_ROWS[5][0]} isActive={activeKey === NUMPAD_ROWS[5][0].code} isTarget={targetKey === NUMPAD_ROWS[5][0].code} customWidth="w-[102px]" />
+                        <KeyComponent info={NUMPAD_ROWS[5][0]} isActive={activeKey === NUMPAD_ROWS[5][0].code} isTarget={targetKey === NUMPAD_ROWS[5][0].code} targetColor={targetColor} customWidth="w-[102px]" />
                     </div>
-                    <KeyComponent info={NUMPAD_ROWS[5][1]} isActive={activeKey === NUMPAD_ROWS[5][1].code} isTarget={targetKey === NUMPAD_ROWS[5][1].code} />
+                    <KeyComponent info={NUMPAD_ROWS[5][1]} isActive={activeKey === NUMPAD_ROWS[5][1].code} isTarget={targetKey === NUMPAD_ROWS[5][1].code} targetColor={targetColor} />
                 </div>
             </div>
         </div>
@@ -96,12 +98,14 @@ function KeyComponent({
     info,
     isActive,
     isTarget,
+    targetColor = "rose",
     height = "h-12",
     customWidth
 }: {
     info: KeyInfo;
     isActive: boolean;
     isTarget?: boolean;
+    targetColor?: string;
     height?: string;
     customWidth?: string;
 }) {
@@ -126,7 +130,22 @@ function KeyComponent({
     };
 
     const getColor = (color: string | undefined) => {
-        if (isTarget) return "bg-rose-500 border-rose-700 text-white shadow-[0_0_15px_rgba(244,63,94,0.6)]";
+        if (isTarget) {
+            switch (targetColor) {
+                case "emerald":
+                    return "bg-emerald-500 border-emerald-700 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)]";
+                case "amber":
+                    return "bg-amber-500 border-amber-700 text-white shadow-[0_0_15px_rgba(245,158,11,0.6)]";
+                case "rose":
+                    return "bg-rose-500 border-rose-700 text-white shadow-[0_0_15px_rgba(244,63,94,0.6)]";
+                case "indigo":
+                    return "bg-indigo-500 border-indigo-700 text-white shadow-[0_0_15px_rgba(99,102,241,0.6)]";
+                case "violet":
+                    return "bg-violet-500 border-violet-700 text-white shadow-[0_0_15px_rgba(139,92,246,0.6)]";
+                default:
+                    return "bg-rose-500 border-rose-700 text-white shadow-[0_0_15px_rgba(244,63,94,0.6)]";
+            }
+        }
         switch (color) {
             case "red":
                 return "bg-[#a82a2a] border-[#8a2222] text-white/90";
