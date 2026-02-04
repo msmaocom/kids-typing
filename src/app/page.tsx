@@ -351,7 +351,7 @@ export default function TypingTools() {
                 </motion.div>
               </AnimatePresence>
             ) : practiceMode === "B" && targetKey ? (
-              <div className="w-all max-w-2xl flex flex-col items-center gap-12">
+              <div className="w-full max-w-2xl flex flex-col items-center gap-12">
                 <div className="flex flex-row items-center justify-center gap-16 relative">
                   {/* Crocodile */}
                   <motion.div
@@ -449,33 +449,6 @@ export default function TypingTools() {
                     </AnimatePresence>
                   </div>
                 </div>
-
-                {/* Fixed Progress Bar */}
-                <div className="w-full flex flex-col gap-3">
-                  <div className="flex justify-between items-end px-1">
-                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/40">
-                      鳄鱼进化进度
-                    </span>
-                    <span className="text-xl font-bold font-mono text-white">
-                      {crocCorrectCount} <span className="text-white/30 text-sm mx-1">/</span> {crocThreshold}
-                    </span>
-                  </div>
-                  <div className="h-4 w-full bg-slate-900/80 rounded-full border border-slate-800 p-1 shadow-inner overflow-hidden">
-                    <motion.div
-                      initial={false}
-                      animate={{
-                        width: `${(crocCorrectCount / crocThreshold) * 100}%`,
-                        backgroundColor:
-                          crocColor === "emerald" ? "#10b981" :
-                            crocColor === "amber" ? "#f59e0b" :
-                              crocColor === "rose" ? "#f43f5e" :
-                                crocColor === "indigo" ? "#6366f1" :
-                                  "#8b5cf6"
-                      }}
-                      className="h-full rounded-full shadow-[0_0_15px_rgba(255,255,255,0.2)]"
-                    />
-                  </div>
-                </div>
               </div>
             ) : (
               /^[a-zA-Z]$/.test(lastChar) ? (
@@ -501,7 +474,34 @@ export default function TypingTools() {
         )}
       </div>
 
-      <div className="w-full flex flex-col items-center gap-4 pb-8">
+      <div className="w-full flex flex-col items-center gap-2 pb-8">
+        {practiceMode === "B" && (
+          <div className="w-full max-w-4xl px-8 mb-2">
+            <div className="flex justify-between items-end px-1 mb-1">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/30">
+                鳄鱼进化进度
+              </span>
+              <span className="text-lg font-bold font-mono text-white/90">
+                {crocCorrectCount} <span className="text-white/20 text-xs mx-0.5">/</span> {crocThreshold}
+              </span>
+            </div>
+            <div className="h-3 w-full bg-slate-900/80 rounded-full border border-slate-800 p-0.5 shadow-inner overflow-hidden">
+              <motion.div
+                initial={false}
+                animate={{
+                  width: `${(crocCorrectCount / crocThreshold) * 100}%`,
+                  backgroundColor:
+                    crocColor === "emerald" ? "#10b981" :
+                      crocColor === "amber" ? "#f59e0b" :
+                        crocColor === "rose" ? "#f43f5e" :
+                          crocColor === "indigo" ? "#6366f1" :
+                            "#8b5cf6"
+                }}
+                className="h-full rounded-full shadow-[0_0_10px_rgba(255,255,255,0.1)]"
+              />
+            </div>
+          </div>
+        )}
         <KeyboardView
           activeKey={activeKey}
           targetKey={(practiceMode === "A" || practiceMode === "B") ? targetKey?.code || null : null}
