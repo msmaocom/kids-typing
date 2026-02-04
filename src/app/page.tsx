@@ -198,7 +198,8 @@ export default function TypingTools() {
               });
             } else {
               setCrocCorrectCount(newCount);
-              setCrocSize(prev => Math.min(prev + 0.1, 3.0));
+              // Diminishing returns: grows towards 2.2, slower at higher levels
+              setCrocSize(prev => prev + (2.2 - prev) * (1 / crocThreshold));
             }
 
             setTimeout(() => setIsChumping(false), 500);
@@ -216,7 +217,8 @@ export default function TypingTools() {
         } else {
           setIsError(true);
           if (practiceMode === "B") {
-            setCrocSize(prev => Math.max(prev - 0.1, 0.5));
+            // Shrink on error, but keep a reasonable floor
+            setCrocSize(prev => Math.max(prev - 0.15, 0.8));
           }
           playErrorSound();
           // Reset error after a brief shake to allow repeat triggers for consecutive errors
