@@ -151,22 +151,26 @@ export default function TypingTools() {
     );
 
     let random;
-    const rng = Math.random();
+    let attempts = 0;
 
-    if (rng < 0.7 && mainKeys.length > 0) {
-      random = mainKeys[Math.floor(Math.random() * mainKeys.length)];
-    } else if (rng < 0.9 && numpadKeys.length > 0) {
-      random = numpadKeys[Math.floor(Math.random() * numpadKeys.length)];
-    } else if (symbolKeys.length > 0) {
-      random = symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
-    } else {
-      random = validKeys[Math.floor(Math.random() * validKeys.length)];
-    }
+    do {
+      const rng = Math.random();
+      if (rng < 0.7 && mainKeys.length > 0) {
+        random = mainKeys[Math.floor(Math.random() * mainKeys.length)];
+      } else if (rng < 0.9 && numpadKeys.length > 0) {
+        random = numpadKeys[Math.floor(Math.random() * numpadKeys.length)];
+      } else if (symbolKeys.length > 0) {
+        random = symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
+      } else {
+        random = validKeys[Math.floor(Math.random() * validKeys.length)];
+      }
+      attempts++;
+    } while (random.code === targetKey?.code && attempts < 10);
 
     setTargetKey({ code: random.code, label: random.label });
     speak(random.label);
     setIsError(false);
-  }, [speak]);
+  }, [speak, targetKey]);
 
   useEffect(() => {
     if ((practiceMode === "A" || practiceMode === "B") && !targetKey) {
