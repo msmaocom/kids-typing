@@ -19,7 +19,7 @@ export default function TypingTools() {
   const [hasMounted, setHasMounted] = useState(false);
 
   // Practice Modes
-  const [practiceMode, setPracticeMode] = useState<"free" | "A" | "B" | "C">("free");
+  const [practiceMode, setPracticeMode] = useState<"free" | "A" | "B" | "C">("B");
   const [targetKey, setTargetKey] = useState<{ code: string; label: string } | null>(null);
   const [isError, setIsError] = useState(false);
   const [crocSize, setCrocSize] = useState(1);
@@ -352,33 +352,6 @@ export default function TypingTools() {
               </AnimatePresence>
             ) : practiceMode === "B" && targetKey ? (
               <div className="w-all max-w-2xl flex flex-col items-center gap-12">
-                {/* Fixed Progress Bar */}
-                <div className="w-full flex flex-col gap-3">
-                  <div className="flex justify-between items-end px-1">
-                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/40">
-                      鳄鱼进化进度
-                    </span>
-                    <span className="text-xl font-bold font-mono text-white">
-                      {crocCorrectCount} <span className="text-white/30 text-sm mx-1">/</span> {crocThreshold}
-                    </span>
-                  </div>
-                  <div className="h-4 w-full bg-slate-900/80 rounded-full border border-slate-800 p-1 shadow-inner overflow-hidden">
-                    <motion.div
-                      initial={false}
-                      animate={{
-                        width: `${(crocCorrectCount / crocThreshold) * 100}%`,
-                        backgroundColor:
-                          crocColor === "emerald" ? "#10b981" :
-                            crocColor === "amber" ? "#f59e0b" :
-                              crocColor === "rose" ? "#f43f5e" :
-                                crocColor === "indigo" ? "#6366f1" :
-                                  "#8b5cf6"
-                      }}
-                      className="h-full rounded-full shadow-[0_0_15px_rgba(255,255,255,0.2)]"
-                    />
-                  </div>
-                </div>
-
                 <div className="flex flex-row items-center justify-center gap-16 relative">
                   {/* Crocodile */}
                   <motion.div
@@ -474,6 +447,33 @@ export default function TypingTools() {
                         {targetKey.label === " " ? "␣" : targetKey.label.toUpperCase()}
                       </motion.div>
                     </AnimatePresence>
+                  </div>
+                </div>
+
+                {/* Fixed Progress Bar */}
+                <div className="w-full flex flex-col gap-3">
+                  <div className="flex justify-between items-end px-1">
+                    <span className="text-xs font-black uppercase tracking-[0.2em] text-white/40">
+                      鳄鱼进化进度
+                    </span>
+                    <span className="text-xl font-bold font-mono text-white">
+                      {crocCorrectCount} <span className="text-white/30 text-sm mx-1">/</span> {crocThreshold}
+                    </span>
+                  </div>
+                  <div className="h-4 w-full bg-slate-900/80 rounded-full border border-slate-800 p-1 shadow-inner overflow-hidden">
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        width: `${(crocCorrectCount / crocThreshold) * 100}%`,
+                        backgroundColor:
+                          crocColor === "emerald" ? "#10b981" :
+                            crocColor === "amber" ? "#f59e0b" :
+                              crocColor === "rose" ? "#f43f5e" :
+                                crocColor === "indigo" ? "#6366f1" :
+                                  "#8b5cf6"
+                      }}
+                      className="h-full rounded-full shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                    />
                   </div>
                 </div>
               </div>
