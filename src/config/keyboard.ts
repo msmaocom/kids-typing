@@ -151,3 +151,41 @@ export const NUMPAD_ROWS: KeyInfo[][] = [
     { code: "NumpadDecimal", label: ".", row: 5 },
   ],
 ];
+
+export type KeyRange = "all" | "letters" | "numbers" | "numpad" | "symbols";
+
+export const KEY_RANGES: Record<KeyRange, string[]> = {
+  all: [], // Special case: includes everything
+  letters: [
+    "KeyQ", "KeyW", "KeyE", "KeyR", "KeyT", "KeyY", "KeyU", "KeyI", "KeyO", "KeyP",
+    "KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK", "KeyL",
+    "KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM"
+  ],
+  numbers: [
+    "Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8", "Digit9", "Digit0"
+  ],
+  numpad: [
+    "Numpad1", "Numpad2", "Numpad3", "Numpad4", "Numpad5", "Numpad6", "Numpad7", "Numpad8", "Numpad9", "Numpad0"
+  ],
+  symbols: [
+    "Backquote", "Minus", "Equal", "BracketLeft", "BracketRight", "Backslash", "Semicolon", "Quote", "Comma", "Period", "Slash"
+  ]
+};
+
+export function getKeysByRange(range: KeyRange): KeyInfo[] {
+  const allKeys = [...KEYBOARD_LAYOUT.flat(), ...SEPARATOR_COLUMN, ...NUMPAD_ROWS.flat()];
+
+  if (range === "all") {
+    // Return all typable keys (exclude Control, Shift, etc. for practice)
+    const typableCodes = [
+      ...KEY_RANGES.letters,
+      ...KEY_RANGES.numbers,
+      ...KEY_RANGES.numpad,
+      ...KEY_RANGES.symbols
+    ];
+    return allKeys.filter(k => typableCodes.includes(k.code));
+  }
+
+  const targetCodes = KEY_RANGES[range];
+  return allKeys.filter(k => targetCodes.includes(k.code));
+}

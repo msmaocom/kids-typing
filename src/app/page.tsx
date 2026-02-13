@@ -5,13 +5,15 @@ import { KeyboardView } from "@/components/keyboard/keyboard-view";
 import { WhackAMole, type WhackAMoleHandle } from "@/components/whack-a-mole";
 import { CrocodileChallenge, type CrocodileHandle } from "@/components/crocodile-challenge";
 import { useTypingStats } from "@/hooks/use-typing-stats";
-import { KEYBOARD_LAYOUT, NUMPAD_ROWS, SEPARATOR_COLUMN } from "@/config/keyboard";
+import { KEYBOARD_LAYOUT, NUMPAD_ROWS, SEPARATOR_COLUMN, getKeysByRange, type KeyRange } from "@/config/keyboard";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Trophy, Keyboard, Zap } from "lucide-react";
+import { Trophy, Keyboard, Zap, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSettings } from "@/lib/settings-context";
+import Link from "next/link";
 
 export default function TypingTools() {
   const { totalCharsToday, wpm, recordKey } = useTypingStats();
@@ -22,6 +24,7 @@ export default function TypingTools() {
 
   // Practice Modes
   const [practiceMode, setPracticeMode] = useState<"free" | "A" | "B" | "mole">("B");
+  const { targetKeyRange } = useSettings();
   const [targetKey, setTargetKey] = useState<{ code: string; label: string } | null>(null);
   const [isError, setIsError] = useState(false);
   const [consecutiveErrors, setConsecutiveErrors] = useState(0);
@@ -135,45 +138,22 @@ export default function TypingTools() {
   }, []);
 
   const pickRandomTarget = useCallback(() => {
-    const allKeys = [...KEYBOARD_LAYOUT.flat(), ...NUMPAD_ROWS.flat(), ...SEPARATOR_COLUMN];
-    const validKeys = allKeys.filter(k => k.label && k.label.length === 1);
+    const validKeys = getKeysByRange(targetKeyRange);
 
-    // Group 1: Letters (A-Z) and top-row number keys (Digit0-9) - 70%
-    const mainKeys = validKeys.filter(k =>
-      /^[a-zA-Z]$/.test(k.label) || /^Digit[0-9]$/.test(k.code)
-    );
-
-    // Group 2: Numpad digit keys (Numpad0-9) - 20%
-    const numpadKeys = validKeys.filter(k =>
-      /^Numpad[0-9]$/.test(k.code)
-    );
-
-    // Group 3: All other single-character symbols - 10%
-    const symbolKeys = validKeys.filter(k =>
-      !mainKeys.includes(k) && !numpadKeys.includes(k)
-    );
+    if (validKeys.length === 0) return;
 
     let random;
     let attempts = 0;
 
     do {
-      const rng = Math.random();
-      if (rng < 0.7 && mainKeys.length > 0) {
-        random = mainKeys[Math.floor(Math.random() * mainKeys.length)];
-      } else if (rng < 0.9 && numpadKeys.length > 0) {
-        random = numpadKeys[Math.floor(Math.random() * numpadKeys.length)];
-      } else if (symbolKeys.length > 0) {
-        random = symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
-      } else {
-        random = validKeys[Math.floor(Math.random() * validKeys.length)];
-      }
+      random = validKeys[Math.floor(Math.random() * validKeys.length)];
       attempts++;
-    } while (random.code === targetKey?.code && attempts < 10);
+    } while (random.code === (targetKey?.code || "") && attempts < 10);
 
     setTargetKey({ code: random.code, label: random.label });
     speak(random.label);
     setIsError(false);
-  }, [speak, targetKey]);
+  }, [speak, targetKey, targetKeyRange]);
 
   useEffect(() => {
     if ((practiceMode === "A" || practiceMode === "B" || practiceMode === "mole") && !targetKey) {
@@ -312,7 +292,12 @@ export default function TypingTools() {
           </div>
         </div>
 
-        <div className="flex gap-4">
+        <div className="flex gap-4 items-center">
+          <Link href="/settings">
+            <Button variant="ghost" size="icon" className="rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-slate-400">
+              <Settings className="w-5 h-5" />
+            </Button>
+          </Link>
           <StatCard
             icon={<Zap className="w-5 h-5 text-orange-400" />}
             label="打字速度 (WPM)"
